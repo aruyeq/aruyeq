@@ -1,0 +1,589 @@
+<!DOCTYPE HTML>
+<HTML LANG="pl">
+<HEAD>
+<META CHARSET="UTF-8">
+<META NAME="viewport" CONTENT="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<TITLE>aruyeq.</TITLE>
+<META NAME="description" CONTENT="aruyeq. — linki do profili: Discord, Spotify, GitHub, SoundCloud, YouTube.">
+<META NAME="theme-color" CONTENT="#f8f9fa">
+<LINK REL="icon" TYPE="image/png" HREF="image.png">
+<LINK REL="apple-touch-icon" HREF="image.png">
+<LINK REL="preconnect" HREF="https://fonts.googleapis.com">
+<LINK REL="preconnect" HREF="https://fonts.gstatic.com" CROSSORIGIN>
+<LINK HREF="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@500;600&display=swap" REL="stylesheet">
+<LINK REL="stylesheet" HREF="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<STYLE>
+:root {
+    --text-main: #111111;
+    --text-light: #333333;
+    --accent: #db2777;
+    --bg-color: #f8f9fa;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.08), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+    --glass-hover: rgba(255, 255, 255, 0.3);
+    --glass-hover-shadow: 0 14px 36px rgba(219, 39, 119, 0.15), inset 0 1px 2px rgba(255, 255, 255, 1), inset 0 -1px 2px rgba(0, 0, 0, 0.05);
+    --skeleton-base: rgba(255, 255, 255, 0.2);
+    --skeleton-shine: rgba(255, 255, 255, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+HTML, BODY {
+    min-height: 100%;
+    min-height: 100dvh;
+}
+
+BODY {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    position: relative;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+}
+
+.bg-video-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 100vh;
+    min-width: 177.78vh;
+    min-height: 56.25vw;
+    transform: translate(-50%, -50%);
+    border: 0;
+    overflow: hidden;
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(8px) saturate(1.2);
+    -webkit-backdrop-filter: blur(8px) saturate(1.2);
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.container.is-ready {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .avatar, .icon-link, .toast { transition: none; }
+    .skeleton { animation: none; }
+    .container, #skeleton-screen { transition: none; }
+    .bg-video-wrap { display: none; }
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin-bottom: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.name {
+    font-family: 'Caveat', cursive;
+    font-size: 4rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 1), 0 0 20px rgba(255, 255, 255, 0.8), 0 2px 4px rgba(255, 255, 255, 0.9), 0 8px 24px rgba(219, 39, 119, 0.3);
+}
+
+.bio {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    margin-bottom: 26px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 1), 0 0 24px rgba(255, 255, 255, 0.8), 0 1px 3px rgba(255, 255, 255, 1);
+}
+
+.links {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+.icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    aspect-ratio: 1;
+    max-width: 62px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #000000;
+    font-size: 1.55rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px) saturate(1.6);
+    -webkit-backdrop-filter: blur(12px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.icon-link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.0) 50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.icon-link I {
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.icon-link:hover,
+.icon-link:focus-visible {
+    color: var(--accent);
+    background: var(--glass-hover);
+    border-color: rgba(219, 39, 119, 0.4);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--glass-hover-shadow);
+    outline: none;
+}
+
+.icon-link:hover I,
+.icon-link:focus-visible I {
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+.icon-link:active {
+    transform: translateY(0) scale(0.92);
+}
+
+.icon-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.toast {
+    position: fixed;
+    bottom: calc(-80px - env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%) translateY(20px) scale(0.9);
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(16px) saturate(1.5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: #111111;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: bottom 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity: 0;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+    pointer-events: none;
+    max-width: calc(100vw - 40px);
+}
+
+.toast.show {
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.toast I {
+    color: var(--accent);
+    font-size: 1.1rem;
+}
+
+#skeleton-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px 20px;
+    background-color: var(--bg-color);
+    opacity: 1;
+    transition: opacity 0.5s ease-out;
+}
+
+#skeleton-screen.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.skeleton-wrap {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--skeleton-base);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent 0%, var(--skeleton-shine) 50%, transparent 100%);
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    100% { transform: translateX(100%); }
+}
+
+.sk-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    margin-bottom: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.sk-name {
+    width: 180px;
+    height: 54px;
+    border-radius: 12px;
+    margin-bottom: 4px;
+}
+
+.sk-bio {
+    width: 160px;
+    height: 16px;
+    border-radius: 8px;
+    margin-bottom: 26px;
+}
+
+.sk-links {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+}
+
+.sk-link {
+    flex: 1;
+    aspect-ratio: 1;
+    max-width: 62px;
+    border-radius: 20px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+@media (max-width: 420px) {
+    BODY {
+        padding: calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));
+        align-items: flex-start;
+    }
+    .container { max-width: 100%; margin-top: 8vh; }
+    .avatar, .sk-avatar { width: 96px; height: 96px; margin-bottom: 12px; }
+    .name { font-size: 3.4rem; }
+    .bio { margin-bottom: 22px; }
+    .icon-link, .sk-link { border-radius: 18px; max-width: 56px; }
+    .icon-link { font-size: 1.35rem; }
+    .links, .sk-links { gap: 10px; }
+}
+
+@media (max-width: 360px) {
+    .avatar, .sk-avatar { width: 86px; height: 86px; }
+    .name { font-size: 3rem; }
+    .bio { font-size: 0.75rem; letter-spacing: 2.5px; margin-bottom: 20px; }
+    .icon-link, .sk-link { border-radius: 16px; }
+    .icon-link { font-size: 1.2rem; }
+    .links, .sk-links { gap: 8px; }
+}
+</STYLE>
+</HEAD>
+<BODY>
+
+<!-- Kontener na wideo tła (iframe wstrzykuje YT.Player) -->
+<DIV CLASS="bg-video-wrap" ARIA-HIDDEN="true">
+    <DIV ID="bg-video" CLASS="bg-video"></DIV>
+</DIV>
+<DIV CLASS="bg-overlay" ARIA-HIDDEN="true"></DIV>
+
+<DIV ID="skeleton-screen" ROLE="status" ARIA-LIVE="polite" ARIA-LABEL="Ładowanie strony">
+    <DIV CLASS="skeleton-wrap">
+        <DIV CLASS="skeleton sk-avatar"></DIV>
+        <DIV CLASS="skeleton sk-name"></DIV>
+        <DIV CLASS="skeleton sk-bio"></DIV>
+        <DIV CLASS="sk-links">
+            <DIV CLASS="sk-link"></DIV>
+            <DIV CLASS="sk-link"></DIV>
+            <DIV CLASS="sk-link"></DIV>
+            <DIV CLASS="sk-link"></DIV>
+            <DIV CLASS="sk-link"></DIV>
+        </DIV>
+    </DIV>
+</DIV>
+
+<MAIN CLASS="container" ID="main-content">
+    <IMG CLASS="avatar" SRC="image.png" ALT="Zdjęcie profilowe aruyeq" FETCHPRIORITY="high" LOADING="eager" DECODING="async">
+    <H1 CLASS="name">aruyeq.</H1>
+    <P CLASS="bio">I use Arch btw</P>
+    <NAV CLASS="links" ARIA-LABEL="Linki do profili">
+        <BUTTON TYPE="button" CLASS="icon-link" ONCLICK="copyDiscord()" ARIA-LABEL="Skopiuj nick Discord: aruyeq" TITLE="Discord — kopiuj nick">
+            <I CLASS="fa-brands fa-discord" ARIA-HIDDEN="true"></I>
+        </BUTTON>
+        <A HREF="https://open.spotify.com/user/31nw32sqn4kegpgaqdyq2qqf4gxi" TARGET="_blank" REL="noopener noreferrer" CLASS="icon-link" ARIA-LABEL="Spotify" TITLE="Spotify">
+            <I CLASS="fa-brands fa-spotify" ARIA-HIDDEN="true"></I>
+        </A>
+        <A HREF="https://github.com/aruyeq" TARGET="_blank" REL="noopener noreferrer" CLASS="icon-link" ARIA-LABEL="GitHub" TITLE="GitHub">
+            <I CLASS="fa-brands fa-github" ARIA-HIDDEN="true"></I>
+        </A>
+        <A HREF="https://on.soundcloud.com/aG8L15HwOZUbc76N7Z" TARGET="_blank" REL="noopener noreferrer" CLASS="icon-link" ARIA-LABEL="SoundCloud" TITLE="SoundCloud">
+            <I CLASS="fa-brands fa-soundcloud" ARIA-HIDDEN="true"></I>
+        </A>
+        <A HREF="https://youtube.com/@aruyeq" TARGET="_blank" REL="noopener noreferrer" CLASS="icon-link" ARIA-LABEL="YouTube" TITLE="YouTube">
+            <I CLASS="fa-brands fa-youtube" ARIA-HIDDEN="true"></I>
+        </A>
+    </NAV>
+</MAIN>
+
+<DIV CLASS="toast" ID="toast" ROLE="status" ARIA-LIVE="polite">
+    <I CLASS="fa-solid fa-check" ARIA-HIDDEN="true"></I> Skopiowano nick!
+</DIV>
+
+<SCRIPT>
+/* ============================== 1. SKELETON / REVEAL ============================== */
+(function () {
+    const skeleton = document.getElementById("skeleton-screen");
+    const main = document.getElementById("main-content");
+    const img = document.querySelector(".avatar");
+    const MIN_SHOW = 180;
+    const FADE_OUT = 300;
+    const MAX_WAIT = 1000;
+    const start = performance.now();
+    let done = false;
+
+    function reveal() {
+        if (done) return;
+        done = true;
+        const wait = Math.max(0, MIN_SHOW - (performance.now() - start));
+        setTimeout(() => {
+            main.classList.add("is-ready");
+            skeleton.classList.add("is-hidden");
+            skeleton.setAttribute("aria-hidden", "true");
+            setTimeout(() => skeleton.remove(), FADE_OUT);
+        }, wait);
+    }
+
+    if (img && img.complete && img.naturalWidth > 0) {
+        reveal();
+    } else if (img) {
+        img.addEventListener("load", reveal, { once: true });
+        img.addEventListener("error", reveal, { once: true });
+    } else {
+        reveal();
+    }
+
+    setTimeout(reveal, MAX_WAIT);
+
+    window.addEventListener("pageshow", (e) => {
+        if (e.persisted) {
+            done = true;
+            main.classList.add("is-ready");
+            if (skeleton) skeleton.remove();
+        }
+    });
+})();
+
+/* ============================== 2. TŁO WIDEO (YouTube IFrame API) ============================== */
+(function () {
+    const mount = document.getElementById("bg-video");
+    const VIDEO_ID = "dAVSQ3ixa6c";
+    const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (REDUCED_MOTION) {
+        // Nie ładujemy wideo w ogóle, jeśli użytkownik preferuje ograniczony ruch
+        return;
+    }
+
+    let player = null;
+    let unlocked = false;
+
+    // Wstrzyknięcie oficjalnego skryptu IFrame API
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    tag.async = true;
+    document.head.appendChild(tag);
+
+    // Globalny callback wymagany przez YT API
+    window.onYouTubeIframeAPIReady = function () {
+        player = new YT.Player("bg-video", {
+            videoId: VIDEO_ID,
+            playerVars: {
+                autoplay: 1,
+                mute: 1,            // start wyciszony -> pewny autoplay
+                loop: 1,
+                playlist: VIDEO_ID, // wymagane, by loop działał dla pojedynczego filmu
+                controls: 0,
+                modestbranding: 1,
+                rel: 0,
+                playsinline: 1,
+                showinfo: 0,
+                iv_load_policy: 3,
+                disablekb: 1,
+                fs: 0
+            },
+            events: {
+                onReady: (e) => {
+                    e.target.mute();
+                    e.target.setVolume(100);
+                    e.target.playVideo();
+                },
+                onStateChange: (e) => {
+                    // Gdyby wideo się skończyło (mimo loop), odtwórz ponownie
+                    if (e.data === YT.PlayerState.ENDED) {
+                        e.target.seekTo(0);
+                        e.target.playVideo();
+                    }
+                }
+            }
+        });
+    };
+
+    function unlock() {
+        if (unlocked || !player || typeof player.unMute !== "function") return;
+        unlocked = true;
+        try {
+            player.unMute();
+            player.setVolume(100);
+            player.playVideo();
+        } catch (err) {
+            console.warn("Nie udało się odciszyć tła:", err);
+        }
+        removeUnlockListeners();
+    }
+
+    function removeUnlockListeners() {
+        document.removeEventListener("click", unlock);
+        document.removeEventListener("touchstart", unlock);
+        document.removeEventListener("keydown", unlock);
+        document.removeEventListener("scroll", unlock, true);
+    }
+
+    document.addEventListener("click", unlock, { passive: true });
+    document.addEventListener("touchstart", unlock, { passive: true });
+    document.addEventListener("keydown", unlock, { passive: true });
+    document.addEventListener("scroll", unlock, { passive: true, capture: true });
+})();
+
+/* ============================== 3. KOPIOWANIE NICKU DISCORD ============================== */
+function copyDiscord() {
+    const nick = "aruyeq";
+    const toast = document.getElementById("toast");
+
+    function showToast() {
+        toast.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(nick).then(showToast).catch(fallbackCopy);
+    } else {
+        fallbackCopy();
+    }
+
+    function fallbackCopy() {
+        const ta = document.createElement("textarea");
+        ta.value = nick;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "absolute";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        try {
+            document.execCommand("copy");
+            showToast();
+        } catch (err) {
+            console.error("Błąd kopiowania: ", err);
+        }
+        document.body.removeChild(ta);
+    }
+}
+</SCRIPT>
+
+</BODY>
+</HTML>
